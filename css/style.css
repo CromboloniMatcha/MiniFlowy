@@ -1,0 +1,157 @@
+:root {
+  --bg-start: #fff7fa;
+  --bg-end: #f5dfe6;
+  --text-main: #6b4e57;
+  --text-soft: #8a6b74;
+  --glow-color: rgba(255, 170, 200, 0.9);
+}
+
+body.blue-theme {
+  --bg-start: #e8f2ff;
+  --bg-end: #cfe4ff;
+  --text-main: #2c4a6e;
+  --text-soft: #4a6fa1;
+  --glow-color: rgba(140, 190, 255, 0.9);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: radial-gradient(circle at center, var(--bg-start), var(--bg-end));
+  color: var(--text-main);
+  overflow-x: hidden;
+  transition: background 2.5s ease, color 2s ease;
+}
+
+/* Layer control */
+.ambient-dots,
+.sakura-sprinkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+section,
+.quiet-divider {
+  position: relative;
+  z-index: 5;
+}
+
+/* Ambient dots */
+.ambient-dots span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(160, 180, 210, 0.18);
+  border-radius: 50%;
+  animation: drift linear infinite;
+}
+
+@keyframes drift {
+  from { transform: translateY(110vh); }
+  to { transform: translateY(-20vh) translateX(40px); }
+}
+
+/* Sakura sprinkles */
+.sakura-sprinkles span {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle at 30% 30%, #ffd6e3, #f29bb3);
+  border-radius: 60% 40% 60% 40%;
+  opacity: 0.6;
+  animation: sakura-fall linear infinite;
+}
+
+@keyframes sakura-fall {
+  from { transform: translateY(-10vh) rotate(0deg); }
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Sections */
+section {
+  height: 100vh;
+}
+
+/* Quiet divider */
+.quiet-divider {
+  font-size: 1.2rem;
+  opacity: 0.22;
+  margin: 70px 0;
+  text-align: center;
+  color: var(--text-soft);
+}
+
+/* Message */
+.main-text {
+  font-size: 2.4rem;
+  transition: opacity 3.5s ease;
+}
+
+.signature {
+  margin-top: 20px;
+  font-size: 1.3rem;
+  color: var(--text-soft);
+  transition: opacity 1.8s ease, transform 1.8s ease;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+/* Flower */
+.flower-section {
+  position: relative;
+}
+
+.flower {
+  width: 260px;
+  cursor: pointer;
+  animation: breathe 5s infinite ease-in-out;
+  transition: transform 0.8s ease, filter 0.8s ease;
+}
+
+@keyframes breathe {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* RIPLE AURA (DIPERJELAS) */
+.aura {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    var(--glow-color) 0%,
+    rgba(255,255,255,0.2) 40%,
+    transparent 70%);
+  opacity: 0;
+  filter: blur(6px);
+  transition: opacity 0.6s ease;
+}
+
+.aura.active {
+  opacity: 0.85;
+  animation: pulse 2.8s ease-out infinite;
+}
+
+@keyframes pulse {
+  0%   { transform: scale(0.9); }
+  50%  { transform: scale(1.05); }
+  100% { transform: scale(0.9); }
+}
+
+/* Bootstrap button override */
+.btn-outline-primary {
+  --bs-btn-color: var(--text-main);
+  --bs-btn-border-color: rgba(0,0,0,0.25);
+  --bs-btn-hover-bg: rgba(0,0,0,0.06);
+  --bs-btn-hover-color: var(--text-main);
+}
